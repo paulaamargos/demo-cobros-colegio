@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cobranza del colegio · demo</title>
+<title>Demo de cobranza para colegios</title>
 <style>
 body{margin:0;background:#F3F4F5}
 a{color:#141414}a:hover{color:#B3261E}
 .b{font:500 14px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #CDCFD3;background:transparent;color:#141414;cursor:pointer}
-.b:hover{border-color:#141414}
-.p{background:#141414;color:#fff;border-color:#141414}.p:hover{background:#333}
+.b:hover{border-color:#141414;background:#fff}
+.p{border-color:#141414}.p:hover{background:#ECEDEF}
 .seg{display:inline-flex;background:#E6E7EA;border-radius:999px;padding:4px;gap:2px}
 .seg button{font:500 14px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#4A4C52;cursor:pointer}
 .seg button[aria-pressed="true"]{background:#fff;color:#141414}
@@ -296,7 +296,7 @@ class Component extends DCLogic {
     const grupos=[grConf,grProm,grRev,grAv,grLl].map(g=>{const n=g.items.filter(x=>!x.hecho).length;return {...g,cuenta:n?n+" pendiente"+(n>1?"s":""):"Listo",badge:n?{whiteSpace:"nowrap",fontSize:"13px",fontWeight:500,padding:"5px 12px",borderRadius:"999px",background:"#ECEDEF",color:"#141414"}:{fontSize:"14px",color:"#63656B"}};});
     const pend=grupos.reduce((a,g)=>a+g.items.filter(x=>!x.hecho).length,0);
     const cnt=k=>fams.filter(f=>f.key===k||(k==="venc"&&["venc","deb","rota"].includes(f.key))).length;
-    const filtros=[["todas","Todas",40],["venc","Vencidas",cnt("venc")],["conf","Por confirmar",cnt("conf")],["rev","En revisión",cnt("rev")],["acu","En acuerdo",cnt("acu")],["ok","Al día",cnt("ok")]].map(([k,l,n])=>({label:l,n,on:st.filtro===k?"true":"false",style:st.filtro===k?{background:"#141414",color:"#fff",borderColor:"#141414"}:{},go:()=>set({filtro:k})}));
+    const filtros=[["todas","Todas",40],["venc","Vencidas",cnt("venc")],["conf","Por confirmar",cnt("conf")],["rev","En revisión",cnt("rev")],["acu","En acuerdo",cnt("acu")],["ok","Al día",cnt("ok")]].map(([k,l,n])=>({label:l,n,on:st.filtro===k?"true":"false",style:st.filtro===k?{background:"#fff",borderColor:"#141414"}:{},go:()=>set({filtro:k})}));
     const q=st.q.trim().toLowerCase();
     const lista=fams.filter(f=>(st.filtro==="todas"||f.key===st.filtro||(st.filtro==="venc"&&["venc","deb","rota"].includes(f.key)))&&(!q||f.ap.toLowerCase().includes(q)||f.c.toLowerCase().includes(q))).sort((a,b)=>b.s-a.s).map(f=>({...f,al:String(f.al)}));
     let fi=null;
