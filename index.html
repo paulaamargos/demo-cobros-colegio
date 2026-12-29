@@ -137,11 +137,11 @@ input[type=range]{accent-color:#141414;width:100%;height:44px}
 <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#646259">Promete pagar el<input class="in" type="date" value="{{fecha}}" onChange="{{setFecha}}"></label>
 <button class="b p" onClick="{{guardarProm}}">Guardar</button>
 </div>
-<p style="margin:10px 0 0;font-size:13px;color:#646259">Se pausan los avisos hasta esa fecha. Si no entra el pago, vuelve sola a la lista de hoy.</p>
+<p style="margin:10px 0 0;font-size:13px;color:#646259">Los avisos se pausan hasta esa fecha. Si no entra el pago, vuelve a la lista de hoy.</p>
 </sc-if>
 <sc-if value="{{sNota}}" hint-placeholder-val="{{false}}">
 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px">
-<label style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#646259">Nota interna, no la ve la familia<input class="in" value="{{draft}}" onChange="{{setDraft}}" placeholder="Ej. llamé, atiende la abuela"></label>
+<label style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#646259">Nota interna<input class="in" value="{{draft}}" onChange="{{setDraft}}" placeholder="Ej. llamé, atiende la abuela"></label>
 <button class="b p" onClick="{{guardarNota}}">Guardar</button>
 </div>
 </sc-if>
@@ -149,7 +149,7 @@ input[type=range]{accent-color:#141414;width:100%;height:44px}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:16px">
 <sc-for list="{{fi.planes}}" as="pl" hint-placeholder-count="3"><button class="b" style="border-radius:16px;min-height:72px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px" onClick="{{pl.fn}}"><span>{{pl.n}} cuotas</span><span style="font-weight:400;color:#646259">{{pl.v}} c/u</span></button></sc-for>
 </div>
-<p style="margin:10px 0 0;font-size:13px;color:#646259">La secretaría lo propone. Lo aprueba dirección.</p>
+
 </sc-if>
 </div>
 </div>
@@ -167,49 +167,47 @@ input[type=range]{accent-color:#141414;width:100%;height:44px}
 </sc-if>
 
 <sc-if value="{{vRes}}" hint-placeholder-val="{{false}}">
-<section style="margin-top:56px">
-<h1 style="margin:0;font-size:clamp(36px,5vw,56px);font-weight:300;letter-spacing:-.035em">Diciembre</h1>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px">
-<div style="background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px"><div style="font-size:14px;color:#646259">Cobrado</div><div style="font-size:48px;font-weight:300;letter-spacing:-.04em;margin-top:16px">{{cobrado}}</div><div style="font-size:14px;color:#646259;margin-top:6px">{{tasaTxt}}</div></div>
-<div style="background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px"><div style="font-size:14px;color:#646259">Falta cobrar</div><div style="font-size:48px;font-weight:300;letter-spacing:-.04em;margin-top:16px;color:#9A3412">{{deuda}}</div><div style="font-size:14px;color:#646259;margin-top:6px">{{conSaldo}} familias de 40</div></div>
-<div style="background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px"><div style="font-size:14px;color:#646259">Identificado solo</div><div style="font-size:48px;font-weight:300;letter-spacing:-.04em;margin-top:16px">{{pct}} %</div><div style="font-size:14px;color:#646259;margin-top:6px">de los 41 pagos, sin revisar el extracto</div></div>
+<section style="margin-top:48px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px"><h1 style="margin:0;font-size:28px;font-weight:400;letter-spacing:-.02em">Diciembre 2026</h1><span style="font-size:14px;color:#646259">Comparado con noviembre</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><div style="background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px"><div style="font-size:14px;color:#646259">{{k.n}}</div><div style="font-size:44px;font-weight:300;letter-spacing:-.04em;margin-top:14px;font-variant-numeric:tabular-nums">{{k.v}}</div><div style="{{k.dSt}}">{{k.d}}</div></div></sc-for>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:16px">
-<div style="flex:1 1 380px;background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px">
-<h2 style="margin:0;font-size:17px;font-weight:500">Antigüedad de la deuda</h2>
-<sc-for list="{{tramos}}" as="tr" hint-placeholder-count="3">
-<div style="margin-top:20px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>{{tr.n}}</span><span style="font-variant-numeric:tabular-nums">{{tr.v}}</span></div><div style="height:10px;border-radius:999px;background:#F2F1EE;margin-top:8px"><div style="{{tr.bar}}"></div></div></div>
-</sc-for>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px;margin-top:16px">
+<div style="background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px"><h2 style="margin:0;font-size:15px;font-weight:500">Cuota del mes cobrada</h2>
+<div style="display:flex;align-items:flex-end;gap:10px;height:180px;margin-top:20px">
+<sc-for list="{{tasaMes}}" as="b" hint-placeholder-count="6"><div title="{{b.tip}}" style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center"><span style="font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:6px">{{b.v}}</span><div style="{{b.bar}}"></div></div></sc-for>
 </div>
-<div style="flex:1 1 380px;background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px">
-<h2 style="margin:0;font-size:17px;font-weight:500">Para decidir</h2>
-<sc-for list="{{decidir}}" as="dc" hint-placeholder-count="2">
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:16px 0;border-bottom:1px solid #ECEAE4"><div style="flex:1 1 200px"><button class="lk" style="font-weight:500" onClick="{{dc.abrir}}">{{dc.quien}}</button><div style="font-size:14px;color:#646259;margin-top:2px">{{dc.txt}}</div></div><button class="{{dc.cls}}" onClick="{{dc.fn}}">{{dc.label}}</button></div>
-</sc-for>
-<div style="padding-top:16px;font-size:14px;color:#646259">Recargos perdonados este mes: ninguno. Cada perdón pide un motivo.</div>
+<div style="display:flex;gap:10px;margin-top:8px"><sc-for list="{{tasaMes}}" as="b" hint-placeholder-count="6"><span style="flex:1;text-align:center;font-size:13px;color:#646259">{{b.m}}</span></sc-for></div>
+</div>
+<div style="background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px"><h2 style="margin:0;font-size:15px;font-weight:500">Familias con deuda</h2>
+<svg viewBox="0 0 300 150" style="width:100%;height:auto;margin-top:20px;display:block" role="img" aria-label="{{moroAria}}"><line x1="0" y1="140" x2="300" y2="140" stroke="#E3E1DB" stroke-width="1"/><line x1="0" y1="80" x2="300" y2="80" stroke="#F2F1EE" stroke-width="1"/><line x1="0" y1="20" x2="300" y2="20" stroke="#F2F1EE" stroke-width="1"/><polyline points="{{moroPts}}" fill="none" stroke="#9A3412" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="{{moroX}}" cy="{{moroY}}" r="5" fill="#9A3412" stroke="#fff" stroke-width="2"/><text x="296" y="{{moroTY}}" text-anchor="end" font-size="13" fill="#141414" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">{{moroHoy}}</text><text x="4" y="16" font-size="11" fill="#8A877F" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">40 %</text><text x="4" y="76" font-size="11" fill="#8A877F" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">20 %</text></svg>
+<div style="display:flex;justify-content:space-between;margin-top:6px"><sc-for list="{{tasaMes}}" as="b" hint-placeholder-count="6"><span style="font-size:13px;color:#646259">{{b.m}}</span></sc-for></div>
+</div>
+<div style="background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px"><h2 style="margin:0;font-size:15px;font-weight:500">Deuda por antigüedad</h2><sc-for list="{{tramos}}" as="tr" hint-placeholder-count="4"><div style="margin-top:16px" title="{{tr.tip}}"><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span>{{tr.n}}</span><span style="font-variant-numeric:tabular-nums">{{tr.v}}</span></div><div style="height:10px;border-radius:999px;background:#F2F1EE;margin-top:8px"><div style="{{tr.bar}}"></div></div></div></sc-for></div>
+<div style="background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px"><h2 style="margin:0;font-size:15px;font-weight:500">Deuda por nivel</h2><sc-for list="{{niveles}}" as="nv" hint-placeholder-count="4"><div style="margin-top:16px" title="{{nv.tip}}"><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span>{{nv.n}}</span><span style="font-variant-numeric:tabular-nums">{{nv.v}}</span></div><div style="height:10px;border-radius:999px;background:#F2F1EE;margin-top:8px"><div style="{{nv.bar}}"></div></div></div></sc-for></div>
+<div style="background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px"><h2 style="margin:0;font-size:15px;font-weight:500">Cobrado por medio de pago</h2><sc-for list="{{medios}}" as="md" hint-placeholder-count="4"><div style="margin-top:16px" title="{{md.tip}}"><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span>{{md.n}}</span><span style="font-variant-numeric:tabular-nums">{{md.v}}</span></div><div style="height:10px;border-radius:999px;background:#F2F1EE;margin-top:8px"><div style="{{md.bar}}"></div></div></div></sc-for><p style="margin:16px 0 0;font-size:13px;color:#646259">Sin contar un echeq de $703.000 a cobrar el 15/01.</p></div>
+<div style="background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px"><h2 style="margin:0;font-size:15px;font-weight:500">Gestión</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;margin-top:20px"><sc-for list="{{stats}}" as="x" hint-placeholder-count="4"><div><div style="font-size:32px;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums">{{x.v}}</div><div style="font-size:13px;color:#646259;margin-top:4px">{{x.n}}</div></div></sc-for></div>
 </div>
 </div>
 <div style="background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px;margin-top:16px">
-<div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end">
-<div style="flex:1 1 420px"><h2 style="margin:0;font-size:17px;font-weight:500">¿Alcanza para los sueldos?</h2><p style="margin:10px 0 0;font-size:17px;line-height:1.45">{{lectura}}</p></div>
-<label style="flex:0 1 320px;width:100%;font-size:14px;color:#646259">Tasa de cobro · <span style="color:#141414">{{tasaPct}} %</span><input type="range" min="50" max="100" step="1" value="{{tasaPct}}" onChange="{{setTasa}}"></label>
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:15px;font-weight:500">Caja proyectada al cierre de cada mes</h2>
+<label style="flex:0 1 300px;width:100%;font-size:14px;color:#646259">Tasa de cobro · <span style="color:#141414">{{tasaPct}} %</span><input type="range" min="50" max="100" step="1" value="{{tasaPct}}" onChange="{{setTasa}}"></label></div>
+<div style="display:flex;gap:24px;margin-top:20px;height:200px">
+<sc-for list="{{meses}}" as="m" hint-placeholder-count="3"><div title="{{m.tip}}" style="flex:1;display:flex;flex-direction:column"><div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center"><span style="{{m.lblPos}}">{{m.caja}}</span><div style="{{m.pos}}"></div></div><div style="height:1px;background:#141414"></div><div style="flex:1;display:flex;flex-direction:column;align-items:center"><div style="{{m.neg}}"></div><span style="{{m.lblNeg}}">{{m.caja}}</span></div></div></sc-for>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px">
-<sc-for list="{{meses}}" as="m" hint-placeholder-count="3"><div style="{{m.box}}"><div style="font-size:15px;font-weight:500">{{m.n}}</div><div style="font-size:14px;color:#646259;margin-top:10px">Entra {{m.ing}} · sale {{m.egr}}</div><div style="{{m.big}}">{{m.caja}}</div><div style="font-size:13px;color:#646259">queda en caja</div></div></sc-for>
+<div style="display:flex;gap:24px;margin-top:8px"><sc-for list="{{meses}}" as="m" hint-placeholder-count="3"><span style="flex:1;text-align:center;font-size:13px;color:#646259">{{m.n}}</span></sc-for></div>
 </div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px;margin-top:16px">
+<div style="background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px"><h2 style="margin:0;font-size:15px;font-weight:500">Planes para aprobar</h2>
+<sc-for list="{{decidir}}" as="dc" hint-placeholder-count="2"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 0;border-bottom:1px solid #ECEAE4"><div style="flex:1 1 200px"><button class="lk" style="font-weight:500" onClick="{{dc.abrir}}">{{dc.quien}}</button><div style="font-size:14px;color:#646259;margin-top:2px">{{dc.txt}}</div></div><button class="{{dc.cls}}" onClick="{{dc.fn}}">{{dc.label}}</button></div></sc-for>
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:20px 24px;margin-top:16px">
-<div><h2 style="margin:0;font-size:17px;font-weight:500">Quién escribe los avisos a las familias</h2><p style="margin:6px 0 0;font-size:14px;color:#646259">Los llamados y las reuniones son siempre de una persona.</p></div>
-<div class="seg" role="group" aria-label="Quién escribe"><button aria-pressed="{{mSis}}" onClick="{{modoSis}}">El sistema, con aprobación</button><button aria-pressed="{{mPer}}" onClick="{{modoPer}}">Una persona</button></div>
+<div style="background:#fff;border:1px solid #E3E1DB;border-radius:20px;padding:24px"><h2 style="margin:0;font-size:15px;font-weight:500">Avisos a las familias</h2><div class="seg" role="group" aria-label="Avisos a las familias" style="margin-top:16px"><button aria-pressed="{{mSis}}" onClick="{{modoSis}}">Automáticos</button><button aria-pressed="{{mPer}}" onClick="{{modoPer}}">Manuales</button></div></div>
 </div>
 </section>
 </sc-if>
 
-<footer style="margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 32px;font-size:13px;line-height:1.55;color:#646259">
-<p style="margin:0">Los datos viven en la cuenta del colegio. Nadie entra al homebanking y el sistema no puede pagar, transferir ni borrar.</p>
-<p style="margin:0">El equipo del colegio ve los nombres. A Claude le llegan códigos de familia, y el nombre y CUIT de quien paga que trae el extracto.</p>
-<p style="margin:0">Un comprobante solo no cuenta como pago. Lo que prueba que la plata entró es el extracto.</p>
-</footer>
+
 </div>
 </div>
 </template>
@@ -288,9 +286,9 @@ class Component extends DCLogic {
     const grConf={titulo:"Pagos para confirmar",items:DUD.map((d,i)=>{const a=st.asig[i];return {quien:d.p,meta:$(CUOTA)+" · "+d.f,txt:d.why,abierto:a===undefined,hecho:a!==undefined,hechoTxt:a?"Imputado a "+nm(a):"",abrir:abrir(a||d.c[0]),txtStyle:{margin:"6px 0 0",fontSize:"15px",lineHeight:1.45,color:a?"#8A877F":"#141414"},acciones:d.c.map((c,j)=>({label:"Es de "+F[c].ap,cls:j?"b":"b p",fn:()=>set({asig:{...st.asig,[i]:c}})}))};})};
     const grProm={titulo:"Promesas vencidas",items:[it("F009","F009 · prometió el 20/12","No entró ningún pago. Conviene llamar hoy y proponer un plan.",[D("p9","Anotar llamado",1)],!!st.done.p9,"Llamado anotado")]};
     const grRev={titulo:"Comprobantes para revisar",items:[it("F012","F012 · $370.000","Mandó un comprobante que no aparece en el banco. Puede no estar acreditado o no ser real.",[D("r12","Marcar revisado",1)],!!st.done.r12,"Revisado")]};
-    const grAv={titulo:sis?"Avisos para aprobar":"Avisos para escribir",items:[
-      it("F004","F004 · WhatsApp",sis?"«Hola, ¿cómo están? No nos figura el pago de diciembre ($190.550). Si ya lo hicieron, ignoren este mensaje.»":"Escribirle por WhatsApp. Primer atraso del año.",[D("a4",sis?"Aprobar y enviar":"Hecho",1)],!!st.done.a4,sis?"Enviado":"Hecho"),
-      it("F025","F025 · WhatsApp",sis?"«Hola. El banco rechazó el débito de diciembre. Pueden pagar por transferencia o con el cupón adjunto.»":"Avisar que el débito fue rechazado y ofrecer otro medio.",[D("a25",sis?"Aprobar y enviar":"Hecho",1)],!!st.done.a25,sis?"Enviado":"Hecho")]};
+    const grAv={titulo:sis?"Avisos listos para enviar":"Avisos para escribir",items:[
+      it("F004","F004 · WhatsApp",sis?"«Hola, ¿cómo están? No nos figura el pago de diciembre ($190.550). Si ya lo hicieron, ignoren este mensaje.»":"Escribirle por WhatsApp. Primer atraso del año.",[D("a4",sis?"Enviar":"Hecho",1)],!!st.done.a4,sis?"Enviado":"Hecho"),
+      it("F025","F025 · WhatsApp",sis?"«Hola. El banco rechazó el débito de diciembre. Pueden pagar por transferencia o con el cupón adjunto.»":"Avisar que el débito fue rechazado y ofrecer otro medio.",[D("a25",sis?"Enviar":"Hecho",1)],!!st.done.a25,sis?"Enviado":"Hecho")]};
     const grLl={titulo:"Llamados y reuniones",items:[
       it("F031","F031 · llamado","Debe $634.635. Ya entregó un echeq para el 15/01. Acordar el resto.",[D("l31","Anotar llamado",1)],!!st.done.l31,"Llamado anotado"),
       it("F036","F036 · reunión","Cuatro meses de deuda. Coordinar una reunión con dirección.",[D("m36","Agendar",1)],!!st.done.m36,"Agendada")]};
@@ -313,7 +311,7 @@ class Component extends DCLogic {
       const log=fijas.concat(resto).map(x=>({d:x[3]==="fija"?"Nota fijada · "+x[0]:x[0],w:x[1],t:x[2],box:x[3]==="fija"?{background:"#F6E8C3",borderRadius:"14px",padding:"14px 16px",margin:"12px 0 4px"}:{padding:"14px 0",borderBottom:"1px solid #ECEAE4"}}));
       const mesesN=["Sep","Oct","Nov","Dic"],deben=f.s?Math.max(1,Math.round(f.s/f.cuota)):0;
       const cuotas=mesesN.map((m,j)=>{const v=j>=4-deben;return {m,style:{fontSize:"13px",fontWeight:500,padding:"6px 12px",borderRadius:"999px",background:v?"#FBE3D6":"#F2F1EE",color:v?"#9A3412":"#4A4842"}};});
-      fi={...f,al:f.al+(f.al>1?" alumnos":" alumno"),cuota:$(f.cuota),datos:[{k:"Paga",v:pagan.join(" · ")},{k:"Medio habitual",v:f.medio},{k:"Alumnos",v:f.al+" · nombres en el padrón del colegio"},{k:"Avisos",v:st.prom[f.c]?"En pausa hasta el "+fmtF(st.prom[f.c]):(sis?"El sistema redacta, una persona aprueba":"Los escribe una persona")}],cuotas,log,
+      fi={...f,al:f.al+(f.al>1?" alumnos":" alumno"),cuota:$(f.cuota),datos:[{k:"Paga",v:pagan.join(" · ")},{k:"Medio habitual",v:f.medio},{k:"Alumnos",v:f.al+" · nombres en el padrón del colegio"},{k:"Avisos",v:st.prom[f.c]?"En pausa hasta el "+fmtF(st.prom[f.c]):(sis?"Automáticos":"Manuales")}],cuotas,log,
         planes:[2,3,4].map(n=>({n,v:$(f.s/n||0),fn:()=>set({plan:{...st.plan,[f.c]:n},form:null})}))};}
     const deuda=fams.reduce((a,f)=>a+f.s,0),conSaldo=fams.filter(f=>f.s>0).length;
     const tr=[["1 mes",fams.filter(f=>f.s&&f.m<=1)],["2 meses",fams.filter(f=>f.s&&f.m===2)],["3 meses o más",fams.filter(f=>f.s&&f.m>=3)]].map(([n,l])=>[n,l.reduce((a,f)=>a+f.s,0),l.length]);
@@ -321,8 +319,35 @@ class Component extends DCLogic {
     const tramos=tr.map(([n,v,k],j)=>({n:n+" · "+k+(k===1?" familia":" familias"),v:$(v),bar:{height:"10px",borderRadius:"999px",width:Math.max(2,v/mx*100)+"%",background:["#E9A37E","#C9673E","#9A3412"][j]}}));
     const decidir=["F018","F036"].map(c=>{const ok=st.planOk[c],pr=st.plan[c]||3;return {quien:"Familia "+F[c].ap+" · "+$(F[c].s),txt:ok?"Plan aprobado en "+ok+" cuotas.":"Plan de pagos propuesto en "+pr+" cuotas de "+$(F[c].s/pr)+".",label:ok?"Aprobado":"Aprobar plan",cls:ok?"b":"b p",abrir:abrir(c),fn:()=>set({planOk:{...st.planOk,[c]:pr}})};});
     const t=st.tasa!=null?st.tasa/100:0.754+conf*CUOTA/FACT;let caja=CAJA0,primero=null;
-    const meses=[["Enero",0,.6],["Febrero",0,.4],["Marzo",1,0]].map(([n,c,mt])=>{const ing=(FACT*c+MAT*mt)*t;caja+=ing-GASTOS;const neg=caja<0;if(neg&&!primero)primero=n;
-      return {n,ing:M(ing),egr:M(GASTOS),caja:M(caja),box:{borderRadius:"16px",padding:"18px 20px",background:neg?"#FBE3D6":"#F2F1EE"},big:{fontSize:"36px",fontWeight:300,letterSpacing:"-.03em",margin:"14px 0 2px",color:neg?"#9A3412":"#141414"}};});
+    const meses=[["Enero",0,.6],["Febrero",0,.4],["Marzo",1,0]].map(([n,c,mt])=>{const ing=(FACT*c+MAT*mt)*t+(n==="Enero"?703000:0);caja+=ing-GASTOS;const neg=caja<0;if(neg&&!primero)primero=n;
+      return {n,raw:caja,ing:M(ing),egr:M(GASTOS),caja:M(caja),box:{borderRadius:"16px",padding:"18px 20px",background:neg?"#FBE3D6":"#F2F1EE"},big:{fontSize:"36px",fontWeight:300,letterSpacing:"-.03em",margin:"14px 0 2px",color:neg?"#9A3412":"#141414"}};});
+    const mxC=Math.max(...meses.map(m=>Math.abs(m.raw)),1);
+    meses.forEach(m=>{const h=Math.abs(m.raw)/mxC*85+"%",neg=m.raw<0,lb={fontSize:"14px",fontVariantNumeric:"tabular-nums",margin:"6px 0",color:neg?"#9A3412":"#141414",visibility:"visible"};
+      m.tip=m.n+": entra "+m.ing+", sale "+m.egr+", queda "+m.caja;
+      m.pos={width:"56%",maxWidth:"96px",height:neg?"0":h,background:"#141414",borderRadius:"8px 8px 0 0"};
+      m.neg={width:"56%",maxWidth:"96px",height:neg?h:"0",background:"#9A3412",borderRadius:"0 0 8px 8px"};
+      m.lblPos={...lb,display:neg?"none":"block"};m.lblNeg={...lb,display:neg?"block":"none"};});
+    const tasaHoy=Math.round((0.754+conf*CUOTA/FACT)*100);
+    const TH=[["Jul",86],["Ago",84],["Sep",83],["Oct",81],["Nov",79],["Dic",tasaHoy]];
+    const tasaMes=TH.map(([m,v],i)=>({m,v:v+" %",tip:m+": se cobró el "+v+" % de la cuota del mes",bar:{width:"100%",maxWidth:"44px",height:(v*0.8)+"%",borderRadius:"8px 8px 0 0",background:i===5?"#141414":"#CFCCC4"}}));
+    const moroHoyN=conSaldo*2.5, MH=[6,7,8,8,9,conSaldo].map(n=>n*2.5);
+    const px=i=>8+i*56.8, py=v=>140-v/40*120;
+    const moroPts=MH.map((v,i)=>px(i).toFixed(1)+","+py(v).toFixed(1)).join(" ");
+    const sumBy=(fn)=>{const o={};fams.forEach(f=>{if(f.s){const k=fn(f);o[k]=(o[k]||0)+f.s;}});return o;};
+    const NIV={F004:"Primario",F006:"Inicial",F009:"Secundario",F012:"Primario",F018:"Secundario",F025:"Primario",F029:"Inicial",F031:"Secundario",F035:"Primario",F036:"Secundario"};
+    const nv=sumBy(f=>NIV[f.c]||"Primario"),mxN=Math.max(...Object.values(nv),1);
+    const niveles=["Inicial","Primario","Secundario"].map(n=>({n,v:$(nv[n]||0),tip:n+": "+$(nv[n]||0),bar:{height:"10px",borderRadius:"999px",width:Math.max(2,(nv[n]||0)/mxN*100)+"%",background:"#9A3412"}}));
+    const SRCM=[["Banco",5829550],["Pago Fácil, Rapipago y Pago Mis Cuentas",1239500],["Mercado Pago",1073000],["Débito automático",1054500],["Efectivo en secretaría",285000]];
+    const mxM=SRCM[0][1];
+    const medios=SRCM.map(([n,v])=>({n,v:M(v),tip:n+": "+$(v),bar:{height:"10px",borderRadius:"999px",width:(v/mxM*100)+"%",background:"#3A3833"}}));
+    const dl=(x,u,good)=>({fontSize:"14px",marginTop:"6px",color:x===0?"#646259":(good?"#11605A":"#9A3412")});
+    const cob=9481550, dCob=cob-9210000, dT=tasaHoy-79, dD=deuda-3890000, dF=conSaldo-9;
+    const sg=(x,txt)=>(x>0?"+":x<0?"−":"")+txt;
+    const kpis=[{n:"Cobrado en diciembre",v:M(cob),d:sg(dCob,M(Math.abs(dCob)).replace("$","$"))+" vs. nov.",dSt:dl(dCob,0,dCob>0)},
+      {n:"Cuota de diciembre cobrada",v:tasaHoy+" %",d:sg(dT,Math.abs(dT)+" pts")+" vs. nov.",dSt:dl(dT,0,dT>0)},
+      {n:"Deuda total",v:M(deuda),d:sg(dD,M(Math.abs(dD)))+" vs. nov.",dSt:dl(dD,0,dD<0)},
+      {n:"Familias con deuda",v:conSaldo+" de 40",d:sg(dF,String(Math.abs(dF)))+" vs. nov.",dSt:dl(dF,0,dF<0)}];
+    const stats=[{v:"88 %",n:"pagos identificados solos"},{v:"6",n:"días promedio de atraso"},{v:"2 de 3",n:"promesas cumplidas"},{v:String(Object.keys(st.planOk).length),n:"planes de pago activos"}];
     const tasaPct=Math.round(t*100);
     return {nav,rSec:st.rol==="sec"?"true":"false",rDir:st.rol==="dir"?"true":"false",
       asSec:()=>set({rol:"sec",view:"hoy"}),asDir:()=>set({rol:"dir",view:"resumen"}),
@@ -336,6 +361,7 @@ class Component extends DCLogic {
       draft:st.draft,setDraft:e=>set({draft:e.target.value}),guardarNota:()=>{if(st.draft.trim()&&st.fam)set({notas:{...st.notas,[st.fam]:(st.notas[st.fam]||[]).concat(st.draft.trim())},draft:"",form:null});},
       cobrado:M(COBR+conf*CUOTA),tasaTxt:"de "+M(COBR+deuda+conf*CUOTA)+" esperados",deuda:M(deuda),conSaldo,pct:Math.round((36+conf)/41*100),
       tramos,decidir,meses,tasaPct,setTasa:e=>set({tasa:Number(e.target.value)}),
+      kpis,tasaMes,niveles,medios,stats,moroPts,moroX:px(5).toFixed(1),moroY:py(moroHoyN).toFixed(1),moroTY:(py(moroHoyN)-12).toFixed(1),moroHoy:String(moroHoyN).replace(".",",")+" %",moroAria:"Familias con deuda de julio a diciembre: "+MH.join(", ")+" por ciento",
       lectura:primero?"Con "+tasaPct+" % de cobro, la caja no alcanza en "+primero.toLowerCase()+". Cada punto que se recupera suma "+$(FACT/100)+" por mes.":"Con "+tasaPct+" % de cobro, la caja alcanza hasta marzo.",
       mSis:sis?"true":"false",mPer:sis?"false":"true",modoSis:()=>set({modo:"sis"}),modoPer:()=>set({modo:"per"})};
   }
