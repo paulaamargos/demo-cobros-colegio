@@ -9,7 +9,7 @@ body{margin:0;background:#F3F4F5}
 a{color:#141414}a:hover{color:#B3261E}
 .b{font:500 14px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #CDCFD3;background:transparent;color:#141414;cursor:pointer}
 .b:hover{border-color:#141414;background:#fff}
-.p{border-color:#141414}.p:hover{background:#ECEDEF}
+.p{background:#141414;color:#fff;border-color:#141414}.p:hover{background:#333;border-color:#333}
 .seg{display:inline-flex;background:#E6E7EA;border-radius:999px;padding:4px;gap:2px}
 .seg button{font:500 14px "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#4A4C52;cursor:pointer}
 .seg button[aria-pressed="true"]{background:#fff;color:#141414}
@@ -284,7 +284,7 @@ class Component extends DCLogic {
     const nav=(st.rol==="sec"?[["hoy","Hoy"],["familias","Familias"]]:[["resumen","Resumen"],["familias","Familias"],["hoy","Hoy"]]).map(([v,l])=>({label:l,on:(st.view===v||(st.view==="ficha"&&v==="familias"))?"true":"false",go:()=>set({view:v})}));
     const D=(id,label,cls)=>({label,cls:"b",fn:()=>set({done:{...st.done,[id]:true}})});
     const it=(c,meta,txt,acciones,hecho,hechoTxt)=>({quien:"Familia "+F[c].ap,meta,txt,acciones,abrir:abrir(c),abierto:!hecho,hecho,hechoTxt,txtStyle:{margin:"6px 0 0",fontSize:"15px",lineHeight:1.45,color:hecho?"#8A8D93":"#141414"}});
-    const grConf={titulo:"Pagos para confirmar",items:DUD.map((d,i)=>{const a=st.asig[i];return {quien:d.p,meta:$(CUOTA)+" el "+d.f,txt:d.why,abierto:a===undefined,hecho:a!==undefined,hechoTxt:a?"Imputado a "+nm(a):"",abrir:abrir(a||d.c[0]),txtStyle:{margin:"6px 0 0",fontSize:"15px",lineHeight:1.45,color:a?"#8A8D93":"#141414"},acciones:d.c.map((c,j)=>({label:"Es de "+F[c].ap,cls:"b",fn:()=>set({asig:{...st.asig,[i]:c}})}))};})};
+    const grConf={titulo:"Pagos para confirmar",items:DUD.map((d,i)=>{const a=st.asig[i];return {quien:d.p,meta:$(CUOTA)+" el "+d.f,txt:d.why,abierto:a===undefined,hecho:a!==undefined,hechoTxt:a?"Imputado a "+nm(a):"",abrir:abrir(a||d.c[0]),txtStyle:{margin:"6px 0 0",fontSize:"15px",lineHeight:1.45,color:a?"#8A8D93":"#141414"},acciones:d.c.map((c,j)=>({label:"Es de "+F[c].ap,cls:j?"b":"b p",fn:()=>set({asig:{...st.asig,[i]:c}})}))};})};
     const grProm={titulo:"Promesas vencidas",items:[it("F009","Prometió pagar el 20/12","No entró ningún pago. Conviene llamar hoy y proponer un plan.",[D("p9","Anotar llamado",1)],!!st.done.p9,"Llamado anotado")]};
     const grRev={titulo:"Comprobantes para revisar",items:[it("F012","Comprobante por $370.000","Mandó un comprobante que no aparece en el banco. Puede no estar acreditado o no ser real.",[D("r12","Marcar revisado",1)],!!st.done.r12,"Revisado")]};
     const grAv={titulo:sis?"Avisos listos para enviar":"Avisos para escribir",items:[
@@ -318,7 +318,7 @@ class Component extends DCLogic {
     const tr=[["1 mes",fams.filter(f=>f.s&&f.m<=1)],["2 meses",fams.filter(f=>f.s&&f.m===2)],["3 meses o más",fams.filter(f=>f.s&&f.m>=3)]].map(([n,l])=>[n,l.reduce((a,f)=>a+f.s,0),l.length]);
     const mx=Math.max(...tr.map(x=>x[1]),1);
     const tramos=tr.map(([n,v,k],j)=>({n:n+" ("+k+(k===1?" familia)":" familias)"),v:$(v),bar:{height:"10px",borderRadius:"999px",width:Math.max(2,v/mx*100)+"%",background:["#F0AFA9","#D65A50","#B3261E"][j]}}));
-    const decidir=["F018","F036"].map(c=>{const ok=st.planOk[c],pr=st.plan[c]||3;return {quien:"Familia "+F[c].ap,txt:"Debe "+$(F[c].s)+". "+(ok?"Plan aprobado en "+ok+" cuotas.":"Plan propuesto en "+pr+" cuotas de "+$(F[c].s/pr)+"."),label:ok?"Aprobado":"Aprobar plan",cls:"b",abrir:abrir(c),fn:()=>set({planOk:{...st.planOk,[c]:pr}})};});
+    const decidir=["F018","F036"].map(c=>{const ok=st.planOk[c],pr=st.plan[c]||3;return {quien:"Familia "+F[c].ap,txt:"Debe "+$(F[c].s)+". "+(ok?"Plan aprobado en "+ok+" cuotas.":"Plan propuesto en "+pr+" cuotas de "+$(F[c].s/pr)+"."),label:ok?"Aprobado":"Aprobar plan",cls:ok?"b":"b p",abrir:abrir(c),fn:()=>set({planOk:{...st.planOk,[c]:pr}})};});
     const t=st.tasa!=null?st.tasa/100:0.754+conf*CUOTA/FACT;let caja=CAJA0,primero=null;
     const meses=[["Enero",0,.6],["Febrero",0,.4],["Marzo",1,0]].map(([n,c,mt])=>{const ing=(FACT*c+MAT*mt)*t+(n==="Enero"?703000:0);caja+=ing-GASTOS;const neg=caja<0;if(neg&&!primero)primero=n;
       return {n,raw:caja,ing:M(ing),egr:M(GASTOS),caja:M(caja),box:{borderRadius:"16px",padding:"18px 20px",background:neg?"#FCE8E6":"#F3F4F5"},big:{fontSize:"36px",fontWeight:300,letterSpacing:"-.03em",margin:"14px 0 2px",color:neg?"#B3261E":"#141414"}};});
